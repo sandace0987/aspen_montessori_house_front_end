@@ -2,13 +2,15 @@ import { useState } from "react";
 import { CalendarDays, X } from "lucide-react";
 
 const events = [
-  "☀️ Summer Camp Begins — Apr 13",
-  "🌍 Earth Day — Apr 22",
-  "👨‍👩‍👧 Parent-Teacher Meeting — Apr 26",
-  "👩‍👧 Mother's Day — Second Sunday of May",
-  "🥭 Mango Day — May 23",
-  "🧘 Yoga Day — Jun 21",
-  "👨‍👧 Father's Day — Third Sunday of June",
+  "🌺 Bonalu Celebration — Aug 07",
+  "🎒 Orientation Program for New Admissions — Aug 08",
+  "🏛️ Holiday (Bonalu Procession) — Aug 10",
+  "🇮🇳 Independence Day Celebration — Aug 14",
+  "🪔 Holiday (Varalakshmi Vratham) — Aug 21",
+  "🌙 Holiday (Milad-un-Nabi) — Aug 26",
+  "🧵 Raksha Bandhan Celebration — Aug 27",
+  "🎉 Holiday (Raksha Bandhan) — Aug 28",
+  "🎂 Dr. Maria Montessori Birthday Celebrations — Aug 31",
 ];
 
 const repeated = [...events, ...events];

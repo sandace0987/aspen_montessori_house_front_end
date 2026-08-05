@@ -43,18 +43,14 @@ import corporateHero from "@/assets/corporate-hero.webp";
 
 import { fadeUp } from "@/lib/animations";
 
-// ── Fee plan data (from admin dashboard screenshot) ──────────────────────────
 const feePlans = [
-  { program: "Daycare 2hrs",  type: "daycare", tuition: 2850,  resource: 0,    admission: 0,     frequency: "Monthly"   },
-  { program: "Daycare 4hrs",  type: "daycare", tuition: 5000,  resource: 0,    admission: 0,     frequency: "Monthly"   },
-  { program: "Daycare 5hrs",  type: "daycare", tuition: 5500,  resource: 0,    admission: 0,     frequency: "Monthly"   },
-  { program: "Toddlers",      type: "toddler", tuition: 8000,  resource: 0,    admission: 200,   frequency: "Monthly"   },
-  { program: "Montessori-1",  type: "mont",    tuition: 82500, resource: 5000, admission: 10200, frequency: "Quarterly" },
-  { program: "Montessori-1",  type: "mont",    tuition: 82500, resource: 5000, admission: 10200, frequency: "Yearly"    },
-  { program: "Montessori-2",  type: "mont",    tuition: 88400, resource: 7000, admission: 10200, frequency: "Quarterly" },
-  { program: "Montessori-2",  type: "mont",    tuition: 88400, resource: 7000, admission: 10200, frequency: "Yearly"    },
-  { program: "Montessori-3",  type: "mont",    tuition: 95700, resource: 7000, admission: 5200,  frequency: "Quarterly" },
-  { program: "Montessori-3",  type: "mont",    tuition: 95700, resource: 7000, admission: 5200,  frequency: "Yearly"    },
+  { program: "Daycare 2hrs",  type: "daycare", tuition: 2850,  resource: 0,    admission: 0,     frequency: "Monthly" },
+  { program: "Daycare 4hrs",  type: "daycare", tuition: 5000,  resource: 0,    admission: 0,     frequency: "Monthly" },
+  { program: "Daycare 5hrs",  type: "daycare", tuition: 5500,  resource: 0,    admission: 0,     frequency: "Monthly" },
+  { program: "Toddlers",      type: "toddler", tuition: 8000,  resource: 0,    admission: 200,   frequency: "Monthly" },
+  { program: "Montessori-1",  type: "mont",    tuition: 82500, resource: 5000, admission: 10200, frequency: "Quarterly / Yearly" },
+  { program: "Montessori-2",  type: "mont",    tuition: 88400, resource: 7000, admission: 10200, frequency: "Quarterly / Yearly" },
+  { program: "Montessori-3",  type: "mont",    tuition: 95700, resource: 7000, admission: 5200,  frequency: "Quarterly / Yearly" },
 ];
 
 const trustSignals = [
@@ -271,11 +267,17 @@ export default function Corporate() {
                       className="border-b border-border/60 last:border-0 hover:bg-muted/30 transition-colors">
                       <td className="py-3.5 px-5 font-semibold text-foreground">{p.program}</td>
                       <td className="py-3.5 px-5">
-                        <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
-                          p.frequency === "Monthly"   ? "bg-blue-500/10 text-blue-700 dark:text-blue-400"
-                          : p.frequency === "Quarterly" ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
-                          : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                        }`}>{p.frequency}</span>
+                        {p.frequency.includes("/") ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400">Quarterly</span>
+                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Yearly</span>
+                          </div>
+                        ) : (
+                          <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                            p.frequency === "Monthly"   ? "bg-blue-500/10 text-blue-700 dark:text-blue-400"
+                            : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                          }`}>{p.frequency}</span>
+                        )}
                       </td>
                       <td className="py-3.5 px-5 text-right font-mono text-foreground font-medium">{fmtINR(p.tuition)}</td>
                       <td className="py-3.5 px-5 text-right font-mono text-muted-foreground">{fmtINR(p.resource)}</td>
