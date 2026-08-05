@@ -1,6 +1,6 @@
 // Auto-import all images from src/assets/gallery/
-// Naming convention: <priority>_<name>.jpg/png
-// e.g. 1_galleryart.jpg, 2_outdoor.jpg
+// Naming convention: <priority>_<name>.webp/png
+// e.g. 1_galleryart.webp, 2_outdoor.webp
 // Lower priority number = shown first
 
 const galleryModules = import.meta.glob<{ default: string }>(

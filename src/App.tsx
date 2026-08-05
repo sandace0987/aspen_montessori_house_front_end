@@ -26,6 +26,7 @@ const TermsConditions = lazy(() => import("./pages/TermsConditions.tsx"));
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy.tsx"));
 const ShippingPolicy = lazy(() => import("./pages/ShippingPolicy.tsx"));
 const ContactUs = lazy(() => import("./pages/ContactUs.tsx"));
+const Corporate = lazy(() => import("./pages/Corporate.tsx"));
 
 
 // Defer chatbot & scroll-to-top
@@ -168,6 +169,7 @@ const App = () => {
                   <Route path="/refund" element={<RefundPolicy />} />
                   <Route path="/shipping" element={<ShippingPolicy />} />
                   <Route path="/contact" element={<ContactUs />} />
+                  <Route path="/corporate" element={<Corporate />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

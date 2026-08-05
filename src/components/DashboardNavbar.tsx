@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Home, LogOut, Sun, Moon, Shield } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/context/AuthContext";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 
 interface DashboardNavbarProps {
   showLogout?: boolean;

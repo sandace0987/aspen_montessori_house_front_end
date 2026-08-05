@@ -1,11 +1,11 @@
 import { Sun, Search, Award, Heart, Palette, Rocket } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import timelineWelcome from "@/assets/timeline-welcome.jpg";
-import timelineExplore from "@/assets/timeline-explore.jpg";
-import timelineConfidence from "@/assets/timeline-confidence.jpg";
-import timelineSocial from "@/assets/timeline-social.jpg";
-import timelineCreative from "@/assets/timeline-creative.jpg";
-import timelineReady from "@/assets/timeline-ready.jpg";
+import timelineWelcome from "@/assets/timeline-welcome.webp";
+import timelineExplore from "@/assets/timeline-explore.webp";
+import timelineConfidence from "@/assets/timeline-confidence.webp";
+import timelineSocial from "@/assets/timeline-social.webp";
+import timelineCreative from "@/assets/timeline-creative.webp";
+import timelineReady from "@/assets/timeline-ready.webp";
 
 const milestones = [
   { icon: Sun, title: "First Day at Aspen", desc: "A warm welcoming classroom environment where every child feels at home.", image: timelineWelcome },

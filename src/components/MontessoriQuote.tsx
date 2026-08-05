@@ -1,5 +1,5 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import mariaMontessori from "@/assets/maria-montessori.jpg";
+import mariaMontessori from "@/assets/maria-montessori.webp";
 
 export default function MontessoriQuote() {
   const ref = useScrollReveal<HTMLDivElement>();

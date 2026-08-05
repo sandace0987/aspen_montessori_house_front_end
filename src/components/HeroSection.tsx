@@ -1,5 +1,5 @@
 import { ArrowUpRight, Leaf } from "lucide-react";
-import heroPoster from "@/assets/hero-video-poster.jpg";
+import heroPoster from "@/assets/hero-video-poster.webp";
 import { ADMISSIONS_FORM_URL } from "@/lib/constants";
 
 export default function HeroSection() {

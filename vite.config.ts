@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 import { seoPages } from "./vite-plugin-seo-pages";
 import { seoRoutes } from "./src/lib/seo-routes";
 
@@ -16,7 +15,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    mode === "development" && componentTagger(),
     seoPages(seoRoutes),
   ].filter(Boolean),
   resolve: {

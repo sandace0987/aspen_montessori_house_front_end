@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, LogIn, Mail, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { motion, AnimatePresence } from "framer-motion";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
 
 interface NavLinkItem {

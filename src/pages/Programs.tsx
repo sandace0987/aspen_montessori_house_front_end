@@ -5,9 +5,9 @@ import { ArrowLeft, Clock, Users, BookOpen, Palette, Music, Globe, Flower2, Arro
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import toddlers from "@/assets/program-toddlers.jpg";
-import prePrimary from "@/assets/program-m1.jpg";
-import daycare from "@/assets/program-daycare.jpg";
+import toddlers from "@/assets/program-toddlers.webp";
+import prePrimary from "@/assets/program-m1.webp";
+import daycare from "@/assets/program-daycare.webp";
 
 import { fadeUp } from "@/lib/animations";
 

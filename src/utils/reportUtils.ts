@@ -40,7 +40,10 @@ function fmtDate(raw: string | null | undefined): string {
   if (!raw) return "—";
   const d = new Date(raw);
   if (isNaN(d.getTime())) return raw;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}/${mm}/${yy}`;
 }
 
 function fmtAmt(raw: string | null | undefined): number {

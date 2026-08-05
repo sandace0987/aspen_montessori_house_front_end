@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 import { PHONE_NUMBER, EMAIL, ADDRESS_SHORT, SCHOOL_NAME, DEVELOPER_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export default function Footer() {

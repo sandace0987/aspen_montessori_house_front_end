@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Sparkles, Calendar } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
-import summerCampIcon from "@/assets/summer-camp-icon.png";
-import craftImg from "@/assets/summer_1.jpg";
-import musicImg from "@/assets/summer_2.jpg";
-import scienceImg from "@/assets/summer_3.jpg";
+import summerCampIcon from "@/assets/summer-camp-icon.webp";
+import craftImg from "@/assets/summer_1.webp";
+import musicImg from "@/assets/summer_2.webp";
+import scienceImg from "@/assets/summer_3.webp";
 
 const highlights = ["Arts & Craft", "Music", "Dance", "Science", "Yoga", "Pottery"];
 

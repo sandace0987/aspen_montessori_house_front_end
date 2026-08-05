@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, TreePine } from "lucide-react";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 
 const NotFound = () => {
   return (

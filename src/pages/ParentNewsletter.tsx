@@ -6,63 +6,95 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { useAuth } from "@/context/AuthContext";
 
 const currentNewsletter = {
-  title: "The Aspen Leaf",
-  edition: "July 2026",
-  date: "July 10, 2026",
+  title: "Aspen Montessori House Newsletter",
+  edition: "August 2026, Issue 03, Release 10",
+  date: "August 2026",
   articles: [
     {
       icon: Star,
-      title: "Welcome Back Children!",
+      title: "The month that was!!",
       content:
-        "The long summer break is over, and we're thrilled to welcome Aspenities back! They're bursting with energy and excitement, ready to dive into new experiences. The atmosphere is electric, filled with chatter, laughter, and playful banter. As they reunite with friends, the entire environment comes alive. The joy and enthusiasm are palpable, lighting up the entire aura of Aspen. Our young learners are eager to explore, create, and grow. With big smiles and open hearts, they're embracing the new academic session. We're delighted to see them thrive in their peer group.",
+        "July was a wonderful month of transition and growth at Aspen Montessori House. As the children settled into their prepared environment, they became more confident in following classroom routines and choosing purposeful work independently.\n\nIt has been a joy to see new friendships blossom as the children practice grace and courtesy, collaborate with their peers, and develop a strong sense of belonging within our Montessori community. The trusting relationships between the children and their teachers continue to grow, creating a nurturing environment where every child feels safe, respected, and inspired to learn. We are delighted to see our children becoming more independent, confident, and engaged as they continue their Montessori journey.",
     },
     {
       icon: Users,
-      title: "First Day of School",
+      title: "Blue Day Celebration",
       content:
-        "Our school is buzzing with smiles and laughter once again! Welcome back to a new year filled with learning, fun, friendship, and new adventures. Wishing everyone a wonderful academic year ahead!",
-    },
-    {
-      icon: Star,
-      title: "Father's Day Celebration",
-      content:
-        "It was a day to remember at school as Fathers were invited and children presented thoughtful and handmade gifts to their fathers, expressing love and gratitude. The celebration continued with exciting father-child games and a joyful cake-cutting session for all our super-dads.",
+        "Our Blue Day celebration brought lots of excitement and joy! Dressed in shades of blue, the children confidently shared their favorite blue objects, strengthening their communication skills and self-confidence. The celebration concluded with an umbrella craft, encouraging creativity while making wonderful memories together.",
     },
     {
       icon: BookOpen,
-      title: "Yoga Day Celebration",
+      title: "Working Environment – Chapathi Making",
       content:
-        "Aspen celebrated International Yoga Day. This year’s theme, 'Yoga for One Earth, One Health,' highlighted the deep connection between personal well-being and the health of our planet.",
+        "In a Montessori classroom, practical life activities help children develop independence, concentration, coordination, and confidence. Chapathi making is one such meaningful activity that connects children to everyday life while building essential skills.",
     },
     {
       icon: Users,
-      title: "Implementation of Second Shift",
+      title: "Toddler Group",
       content:
-        "Based on requests from a few parents, we are introducing a second shift for Mont-1 and Mont-2 children. The shift timings will be 11:30 AM – 3:00 PM. Parents who wish to opt for this shift may message us. Admissions will be on a first-come, first-served basis due to limited seats. Thank you for your cooperation.",
-    },
-    {
-      icon: Star,
-      title: "Our Website Just Got Better!",
-      content:
-        "We're excited to announce the launch of the enhanced Aspen Montessori House website, thoughtfully designed to make your experience smoother, simpler, and more convenient. One of the biggest highlights is our new Parent Login Portal—your dedicated space to access important school information anytime, anywhere. Parents can also pay school fees securely online, making the entire process quick, safe, and hassle-free. We are proud to have launched this new website, and you are currently on it! Explore more features as we continue to enhance your digital experience.",
+        "Our toddlers are joyfully building their language skills through engaging vocabulary activities – rhymes & songs and body parts. These playful experiences help children expand their vocabulary, improve listening skills, and develop clear speech in a natural and enjoyable way. Singing rhymes and action songs encourages children to recognize new words, follow simple instructions, and express themselves with growing confidence.",
     },
     {
       icon: TreePine,
-      title: "Classroom Highlights & Learning Activities",
+      title: "Mont1 Activities",
       content:
-        "Our mixed-age environments are actively engaged in learning: Mont-3 children are busy exploring Sensorial materials and Practical Life activities with lots of curiosity and joy. Mont-2 children are happily enjoying the learning process as they review what they know and build new confidence. Mont-1 children are growing more comfortable each day, learning to be independent and make friends. Our toddlers are gradually adjusting to their new environment with gentle support and routine, becoming more settled and confident with teachers and peers.",
+        "Our Mont 1 children are becoming increasingly confident and independent as they engage in Practical Life activities. They are learning how to carefully roll and unroll a mat, carry and place a chowki (small table), and handle classroom materials with care and responsibility. These foundational exercises help develop coordination, concentration, order, and independence while fostering respect for their environment. In the Sensorial area, the children have begun exploring the Cylinder Blocks, Pink Tower. These dimensional materials isolate concepts such as size, height, width, length, and thickness, allowing children to refine their visual discrimination through hands-on exploration.",
+    },
+    {
+      icon: BookOpen,
+      title: "Mont2 Activities",
+      content:
+        "The children are developing their early language skills through activities with the Moveable Alphabet, creating and building three-letter words while strengthening their phonetic awareness. In Arithmetic, the children are exploring Static Cards and Bead Material along with Seguin Board 1. These materials provide concrete experiences that help children connect quantities with symbols, understand number relationships, and build a strong foundation in the Decimal System.",
+    },
+    {
+      icon: Star,
+      title: "Mont3 Activities",
+      content:
+        "Children are presented with long vowel sounds (a-e, o-e, i-e) and phonograms, such as oo and ee which enhance their phonetic skills and understanding of word structures. In Arithmetic, they are working with simple additions and sequential numbers. In Science they are working with Land, air and water concept.",
     },
   ],
   monthlyThemes: {
-    theme: "Water",
-    color: "BLUE",
-    song: "Row-Row-Row your boat",
-    story: "Blue Umbrella",
+    theme: "Plants",
+    color: "Green",
+    song: "We shall over come",
+    story: "The Enormous Turnip",
   },
   upcomingEvents: [
     {
-      date: "Jul 24",
-      event: "Show & Tell Activity (Attire: BLUE). Mont-2 & Mont-3 children are expected to find any naturally BLUE-colored object and speak about it in 2-3 lines. Mont-1 children bring any blue-colored object, image, or toy.",
+      date: "Aug 07",
+      event: "Bonalu Celebration (there is no extended session for Mont 3 children)",
+    },
+    {
+      date: "Aug 08",
+      event: "Orientation Program for New admission children",
+    },
+    {
+      date: "Aug 10",
+      event: "Holiday on account of Bonalu procession",
+    },
+    {
+      date: "Aug 14",
+      event: "Independence Day celebration",
+    },
+    {
+      date: "Aug 21",
+      event: "Holiday on account of Varalakshmi vratham",
+    },
+    {
+      date: "Aug 26",
+      event: "Holiday on account of Milad unnabi",
+    },
+    {
+      date: "Aug 27",
+      event: "Raksha bandhan celebration",
+    },
+    {
+      date: "Aug 28",
+      event: "Holiday on account of Raksha bandhan",
+    },
+    {
+      date: "Aug 31",
+      event: "Dr. Maria Montessori Birthday celebrations (Show & Tell activity). Parents are requested to send ONLY ONE flower along with their ward. Children wear Green Color. Mont1 children bring any Green color object; Mont2 & Mont3 children bring any natural green color object and speak a few lines about the same.",
     },
   ],
 };

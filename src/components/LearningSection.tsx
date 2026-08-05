@@ -2,8 +2,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, GraduationCap, Users, UserCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import teacherImg1 from "@/assets/teacher-child-carousel-1.jpg";
-import teacherImg2 from "@/assets/teacher-child-carousel-2.jpg";
+import teacherImg1 from "@/assets/teacher-child-carousel-1.webp";
+import teacherImg2 from "@/assets/teacher-child-carousel-2.webp";
 
 export const teacherImages = [teacherImg1, teacherImg2];
 

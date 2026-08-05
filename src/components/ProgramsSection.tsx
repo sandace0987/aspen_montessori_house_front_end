@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import toddlers from "@/assets/program-toddlers.jpg";
-import prePrimary from "@/assets/program-m1.jpg";
-import daycare from "@/assets/program-daycare.jpg";
+import toddlers from "@/assets/program-toddlers.webp";
+import prePrimary from "@/assets/program-m1.webp";
+import daycare from "@/assets/program-daycare.webp";
 
 const programs = [
   {

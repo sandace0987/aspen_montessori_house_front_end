@@ -27,12 +27,13 @@ import {
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
 import ComingSoonPage from "@/components/ComingSoonPage";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { useAuth } from "@/context/AuthContext";
 import { api, StudentResponse, FeeDueResponse, PaymentResponse } from "@/apis/api-client";
+import { formatDate } from "@/lib/utils";
 import { toast } from "sonner";
 
 const fadeUp = {
@@ -481,7 +482,7 @@ export default function ParentLogin() {
               <strong style="display:block; margin-bottom:8px; color:#475569;">Transaction Details</strong>
               <strong>Receipt No:</strong> AMH-REC-${payment.id}<br/>
               <strong>Payment ID:</strong> ${payment.gateway_payment_id || (payment.payment_mode === "online_gateway" ? "Pending Gateway Checkout" : "Desk manual")}<br/>
-              <strong>Date:</strong> ${new Date(payment.paid_at || payment.created_at).toLocaleString()}<br/>
+              <strong>Date:</strong> ${formatDate(payment.paid_at || payment.created_at)}<br/>
               <strong>Payment Mode:</strong> ${payment.payment_mode.replace("_", " ")}
             </div>
           </div>
@@ -985,10 +986,10 @@ export default function ParentLogin() {
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70 mb-1">Monthly Newsletter</p>
-                    <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">The Aspen Leaf</h2>
+                    <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">Aspen Montessori House Newsletter</h2>
                     <div className="flex items-center gap-2 mt-2 text-white/80 text-xs">
                       <Calendar size={12} />
-                      <span>July 2026 &middot; Published July 10, 2026</span>
+                      <span>August 2026 &middot; Issue 03, Release 10</span>
                     </div>
                   </div>
                   <Link
@@ -1009,26 +1010,26 @@ export default function ParentLogin() {
                   {[
                     {
                       icon: Star,
-                      title: "Welcome Back children!",
-                      preview: "The long summer break is over, and we're thrilled to welcome Aspenities back to a new year filled with learning, fun, friendship, and new adventures.",
+                      title: "The month that was!!",
+                      preview: "July was a wonderful month of transition and growth at Aspen Montessori House as children settled into their prepared environment.",
                       color: "text-amber-600 bg-amber-500/10",
                     },
                     {
                       icon: Users,
-                      title: "Father's Day & Yoga Day",
-                      preview: "Handmade gifts and father-child games celebrated our super-dads. International Yoga Day highlighted well-being and planetary health.",
+                      title: "Blue Day Celebration",
+                      preview: "Dressed in blue, children shared their favorite blue objects and created umbrella crafts together.",
                       color: "text-violet-600 bg-violet-500/10",
                     },
                     {
                       icon: BookOpen,
-                      title: "Second Shift Implementation",
-                      preview: "Introducing a second shift (11:30 AM – 3:00 PM) for Mont-1 and Mont-2 children. Limited seats available on a first-come, first-served basis.",
+                      title: "Practical Life & Chapathi Making",
+                      preview: "Practical life activities like chapathi making help children develop independence, concentration, and coordination.",
                       color: "text-blue-600 bg-blue-500/10",
                     },
                     {
                       icon: TreePine,
-                      title: "Our Website Just Got Better!",
-                      preview: "Launched our enhanced website with a secure Parent Login Portal for quick fee payments. You are currently on it!",
+                      title: "Toddler Language & Songs",
+                      preview: "Toddlers are joyfully expanding vocabulary through rhymes, songs, and body parts activities.",
                       color: "text-emerald-600 bg-emerald-500/10",
                     },
                   ].map((article) => (
@@ -1049,7 +1050,15 @@ export default function ParentLogin() {
                   <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Upcoming Events</p>
                   <div className="space-y-2.5">
                     {[
-                      { date: "Jul 24", event: "Show & Tell Activity (Attire: BLUE)" },
+                      { date: "Aug 07", event: "Bonalu Celebration (no extended session for Mont 3)" },
+                      { date: "Aug 08", event: "Orientation Program for New admission children" },
+                      { date: "Aug 10", event: "Holiday on account of Bonalu procession" },
+                      { date: "Aug 14", event: "Independence Day celebration" },
+                      { date: "Aug 21", event: "Holiday on account of Varalakshmi vratham" },
+                      { date: "Aug 26", event: "Holiday on account of Milad unnabi" },
+                      { date: "Aug 27", event: "Raksha bandhan celebration" },
+                      { date: "Aug 28", event: "Holiday on account of Raksha bandhan" },
+                      { date: "Aug 31", event: "Dr. Maria Montessori Birthday celebrations (Show & Tell)" },
                     ].map((evt, i) => (
                       <div
                         key={evt.event}
@@ -1130,7 +1139,7 @@ export default function ParentLogin() {
                               Adm: {student.admission_number}
                             </p>
                             <div className="space-y-1 pt-2 border-t border-border/80 mt-2 text-xs text-muted-foreground">
-                              <p className="flex items-center gap-1.5"><Calendar size={12} /> Born: {student.date_of_birth}</p>
+                              <p className="flex items-center gap-1.5"><Calendar size={12} /> Born: {formatDate(student.date_of_birth)}</p>
                               <p className="flex items-center gap-1.5"><BookOpen size={12} /> Class: {student.class_name}</p>
                             </div>
                           </div>
@@ -1315,7 +1324,7 @@ export default function ParentLogin() {
                         <span className="font-semibold text-foreground">Balance: ₹{parseFloat(due.balance).toLocaleString()}</span>
                       </div>
                       <div className="text-[11px] text-muted-foreground">
-                        <strong>Due Date:</strong> {due.due_date}
+                        <strong>Due Date:</strong> {formatDate(due.due_date)}
                       </div>
 
                       {!isPaid ? (
@@ -1402,8 +1411,8 @@ export default function ParentLogin() {
                       <tr key={p.id} className="border-b border-border/50 last:border-0 hover:bg-muted/30 transition-colors">
                         <td className="py-4 font-semibold text-foreground">AMH-REC-{p.id}</td>
                         <td className="py-4 text-muted-foreground">{studentName}</td>
-                        <td className="py-4 text-muted-foreground">
-                          {new Date(p.paid_at || p.created_at).toLocaleDateString()}
+                        <td className="py-4 text-muted-foreground font-mono text-xs">
+                          {formatDate(p.paid_at || p.created_at)}
                         </td>
                         <td className="py-4 font-medium text-foreground">₹{baseAmt.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
                         <td className="py-4 text-muted-foreground">

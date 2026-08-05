@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { ADMISSIONS_FORM_URL } from "@/lib/constants";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
-import founder1Img from "@/assets/founder-1.jpg";
-import founder2Img from "@/assets/founder-2.jpg";
-import teamAspenImg from "@/assets/team-aspen.jpg";
+import founder1Img from "@/assets/founder-1.webp";
+import founder2Img from "@/assets/founder-2.webp";
+import teamAspenImg from "@/assets/team-aspen.webp";
 import {
   ArrowLeft,
   Heart,

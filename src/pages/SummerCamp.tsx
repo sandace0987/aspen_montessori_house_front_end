@@ -8,16 +8,16 @@ import ComingSoonPage from "@/components/ComingSoonPage";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
 import { PHONE_NUMBER, PHONE_NUMBER_RAW, SCHOOL_NAME, ADDRESS_FULL, WHATSAPP_NUMBER } from "@/lib/constants";
-import summerCampIcon from "@/assets/summer-camp-icon.png";
-import craftImg from "@/assets/summer_1.jpg";
-import musicImg from "@/assets/summer_2.jpg";
-import scienceImg from "@/assets/summer_3.jpg";
-import summer4Img from "@/assets/summer_4.jpg";
-import summer5Img from "@/assets/summer_5.jpg";
-import summer6Img from "@/assets/summer_6.jpg";
-import summer7Img from "@/assets/summer_7.jpg";
-import summer8Img from "@/assets/summer_8.jpg";
-import summer9Img from "@/assets/summer_9.jpg";
+import summerCampIcon from "@/assets/summer-camp-icon.webp";
+import craftImg from "@/assets/summer_1.webp";
+import musicImg from "@/assets/summer_2.webp";
+import scienceImg from "@/assets/summer_3.webp";
+import summer4Img from "@/assets/summer_4.webp";
+import summer5Img from "@/assets/summer_5.webp";
+import summer6Img from "@/assets/summer_6.webp";
+import summer7Img from "@/assets/summer_7.webp";
+import summer8Img from "@/assets/summer_8.webp";
+import summer9Img from "@/assets/summer_9.webp";
 
 const galleryImages = [
   {

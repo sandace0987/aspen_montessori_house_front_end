@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import comingSoonImg from "@/assets/coming-soon.jpg";
+import comingSoonImg from "@/assets/coming-soon.webp";
 
 interface ComingSoonPageProps {
   title: string;

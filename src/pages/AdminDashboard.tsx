@@ -62,7 +62,7 @@ import {
   FeeRuleCreate,
   PaymentResponse
 } from "@/apis/api-client";
-import aspenLogo from "@/assets/aspen-logo.png";
+import aspenLogo from "@/assets/aspen-logo.webp";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
 import ComingSoonPage from "@/components/ComingSoonPage";
 import ReportModal from "@/components/ReportModal";
@@ -285,11 +285,18 @@ export default function AdminDashboard() {
 
   const formatDate = (dateStr: string | null | undefined): string => {
     if (!dateStr) return "N/A";
-    const parts = dateStr.split("-");
-    if (parts.length === 3 && parts[0].length === 4) {
-      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) {
+      const parts = dateStr.split("-");
+      if (parts.length === 3 && parts[0].length === 4) {
+        return `${parts[2].padStart(2, "0")}/${parts[1].padStart(2, "0")}/${parts[0].slice(-2)}`;
+      }
+      return dateStr;
     }
-    return dateStr;
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yy = String(d.getFullYear()).slice(-2);
+    return `${dd}/${mm}/${yy}`;
   };
 
   // Manual payment form
@@ -1134,7 +1141,7 @@ export default function AdminDashboard() {
               <strong style="display:block; margin-bottom:8px; color:#475569;">Transaction Details</strong>
               <strong>Receipt No:</strong> AMH-REC-${payment.id}<br/>
               <strong>Payment ID:</strong> ${payment.gateway_payment_id || (payment.payment_mode === "online_gateway" ? "Pending Gateway Checkout" : "Desk manual")}<br/>
-              <strong>Date:</strong> ${new Date(payment.paid_at || payment.created_at).toLocaleString()}<br/>
+              <strong>Date:</strong> ${formatDate(payment.paid_at || payment.created_at)}<br/>
               <strong>Payment Mode:</strong> ${payment.payment_mode.replace("_", " ")}
             </div>
           </div>
@@ -4720,7 +4727,7 @@ export default function AdminDashboard() {
                                             ₹{baseAmt.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                                           </td>
                                           <td className="py-2.5 uppercase text-[9px] font-semibold text-muted-foreground">{p.payment_mode.replace("_", " ")}</td>
-                                          <td className="py-2.5 text-muted-foreground font-mono text-[9px]">{new Date(p.created_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</td>
+                                          <td className="py-2.5 text-muted-foreground font-mono text-[9px]">{formatDate(p.created_at)}</td>
                                           <td className="py-2.5">
                                             <span className={`inline-flex px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-full ${p.status === "success"
                                               ? "bg-emerald-500/10 text-emerald-700"
@@ -5929,7 +5936,7 @@ export default function AdminDashboard() {
                             <div key={p.id} className="border border-border/50 rounded-2xl p-4 bg-card shadow-sm space-y-3">
                               <div className="flex items-center justify-between text-xs border-b border-border/40 pb-2">
                                 <span className="font-bold text-foreground">AMH-REC-{p.id}</span>
-                                <span className="text-[10px] text-muted-foreground font-mono">{new Date(p.paid_at || p.created_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</span>
+                                <span className="text-[10px] text-muted-foreground font-mono">{formatDate(p.paid_at || p.created_at)}</span>
                               </div>
                               <div className="space-y-2 text-xs">
                                 <div className="flex justify-between">
