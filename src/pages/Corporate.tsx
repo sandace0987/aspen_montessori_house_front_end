@@ -54,8 +54,8 @@ const feePlans = [
 ];
 
 const trustSignals = [
-  { icon: GraduationCap, title: "Trained Montessori Educators",   desc: "International AMI / Montessori pedagogy with low child-to-teacher ratios for individual attention." },
-  { icon: Shield,         title: "Safe, Secured Campus",           desc: "24/7 CCTV, secured entry-exit, hygienic meal routines, and a nurse-on-call policy." },
+  { icon: GraduationCap, title: "Trained Montessori Educators",   desc: "IMTC trained / Montessori pedagogy with low child-to-teacher ratios for individual attention." },
+  { icon: Shield,         title: "Safe, Secured Campus",           desc: "24/7 CCTV, secured entry-exit, and a nurse-on-call policy." },
   { icon: Clock,          title: "Flexible Daycare Hours",         desc: "2-hr, 4-hr, and 5-hr daycare slots. Full-day coverage from 9 AM to 5:30 PM for working parents." },
   { icon: Smartphone,     title: "Digital Parent Portal",          desc: "Real-time fee payments, monthly newsletters, attendance records, and reports — all online." },
   { icon: Users,          title: "Mixed-Age Learning",             desc: "Toddlers through Montessori-3 on a single campus. Siblings of all ages (1.5–6 yrs) welcome." },
