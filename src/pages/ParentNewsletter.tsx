@@ -7,94 +7,90 @@ import { useAuth } from "@/context/AuthContext";
 
 const currentNewsletter = {
   title: "Aspen Montessori House Newsletter",
-  edition: "August 2026, Issue 03, Release 10",
-  date: "August 2026",
+  edition: "October 2026, Issue 05, Release 10",
+  date: "October 2026",
   articles: [
     {
       icon: Star,
       title: "The month that was!!",
       content:
-        "July was a wonderful month of transition and growth at Aspen Montessori House. As the children settled into their prepared environment, they became more confident in following classroom routines and choosing purposeful work independently.\n\nIt has been a joy to see new friendships blossom as the children practice grace and courtesy, collaborate with their peers, and develop a strong sense of belonging within our Montessori community. The trusting relationships between the children and their teachers continue to grow, creating a nurturing environment where every child feels safe, respected, and inspired to learn. We are delighted to see our children becoming more independent, confident, and engaged as they continue their Montessori journey.",
+        "September was a vibrant and joyful month at Aspen! From the divine celebrations of Janmashtami and Ganapathi to enriching academic explorations, our children were immersed in learning and festivity. The Parent-Teacher Conference beautifully brought our Aspen family together, strengthening our community spirit. We wrapped up the month with interactive presentations, hands-on activities, and exciting new concepts that truly sparked curiosity and wonder in our little learners.",
     },
     {
       icon: Users,
-      title: "Blue Day Celebration",
+      title: "Janmashtami Celebrations",
       content:
-        "Our Blue Day celebration brought lots of excitement and joy! Dressed in shades of blue, the children confidently shared their favorite blue objects, strengthening their communication skills and self-confidence. The celebration concluded with an umbrella craft, encouraging creativity while making wonderful memories together.",
+        "Our little Krishnas and Radhas lit up Aspen with devotion and joy as we celebrated Janmashtami with great enthusiasm. The classrooms were adorned with vibrant decorations, peacock feathers, and matkis.\n\nThe children came dressed as adorable Radha and Krishna, adding charm to the festive spirit. The day began with a delightful story on the birth of Lord Krishna, helping children understand the values of love, truth, and kindness. The highlight of the celebration was the cheerful Matki Phod activity. It was a day filled with devotion, music, and joyful giggles, creating beautiful memories of our cultural heritage.",
+    },
+    {
+      icon: Star,
+      title: "Ganesha Celebrations",
+      content:
+        "The spirit of devotion and joy filled Aspen as we celebrated Ganapathi Festival with great enthusiasm. The environment was beautifully decorated with flowers and a Ganesha idol. The day began with a short story about Lord Ganesha — the symbol of wisdom and remover of obstacles, helping children connect with our culture.\n\nOur little devotees offered flowers and chanted 'Ganapathi Bappa Morya' with folded hands. Children enjoyed hands-on activities like making Ganesha crafts, and the celebration became even more joyful as they beautifully danced to cheerful Ganesh songs, spreading smiles all around.",
+    },
+    {
+      icon: Palette,
+      title: "Brown Day",
+      content:
+        "Our little learners celebrated Brown Day with great excitement and confidence! Dressed in different shades of brown, the children looked adorable and were all set for the day. They brought a variety of brown-coloured objects from home and beautifully showcased them to their friends. From teddy bears and wooden toys to chocolates and leaves, every object had a story.\n\nThe highlight of the day was seeing our little ones speak confidently about their things in front of the class. This fun-filled activity not only helped them recognize the colour brown but also enhanced their vocabulary, public speaking, and self-confidence in a joyful way.",
     },
     {
       icon: BookOpen,
-      title: "Working Environment – Chapathi Making",
+      title: "Working Environment — Exercises of Practical Life: Spooning",
       content:
-        "In a Montessori classroom, practical life activities help children develop independence, concentration, coordination, and confidence. Chapathi making is one such meaningful activity that connects children to everyday life while building essential skills.",
+        "Practical life activities form the foundation of independence in the Montessori classroom. The core benefits of the Montessori spooning activity include:\n\n• Concentration and Focus: Even a brief, repetitive two-to-three-minute session of careful balancing requires intense mental focus, expanding the child's overall attention span.\n• Independence and Confidence: Mastering the tool empowers children to successfully feed themselves, serve their own snacks, and clean up after themselves, building authentic self-esteem.\n• Patience & 'Control of Error': If materials spill, the sound or sight acts as a built-in correction mechanism. The child learns to slowly self-correct and manage mistakes without adult intervention.",
     },
     {
       icon: Users,
-      title: "Toddler Group",
+      title: "Toddlers Group",
       content:
-        "Our toddlers are joyfully building their language skills through engaging vocabulary activities – rhymes & songs and body parts. These playful experiences help children expand their vocabulary, improve listening skills, and develop clear speech in a natural and enjoyable way. Singing rhymes and action songs encourages children to recognize new words, follow simple instructions, and express themselves with growing confidence.",
+        "Toddlers are engaged in vocabulary enhancement activities to broaden their language skills. They are also exploring shapes through crafts, specifically focusing on the triangle. These hands-on craft activities help them understand the concept of triangles while supporting their language development.",
     },
     {
       icon: TreePine,
       title: "Mont1 Activities",
       content:
-        "Our Mont 1 children are becoming increasingly confident and independent as they engage in Practical Life activities. They are learning how to carefully roll and unroll a mat, carry and place a chowki (small table), and handle classroom materials with care and responsibility. These foundational exercises help develop coordination, concentration, order, and independence while fostering respect for their environment. In the Sensorial area, the children have begun exploring the Cylinder Blocks, Pink Tower. These dimensional materials isolate concepts such as size, height, width, length, and thickness, allowing children to refine their visual discrimination through hands-on exploration.",
+        "Children are working with dimensional materials, such as the Red rods, Brown stairs, and Color tablets which help them sensorially understand physical properties like long and short, thick and thin, and color respectively. They have been introduced to the Geometry cabinet, providing hands-on experiences to explore and internalize these properties.\n\nIn English, they have been introduced to sandpaper letters like 'a', 'c', and 'm'. They are also working with flashcards to learn the concept of the first sound of any word, which helps develop their phonemic awareness and language skills.",
     },
     {
       icon: BookOpen,
       title: "Mont2 Activities",
       content:
-        "The children are developing their early language skills through activities with the Moveable Alphabet, creating and building three-letter words while strengthening their phonetic awareness. In Arithmetic, the children are exploring Static Cards and Bead Material along with Seguin Board 1. These materials provide concrete experiences that help children connect quantities with symbols, understand number relationships, and build a strong foundation in the Decimal System.",
+        "Children are working with the Moveable Alphabet to make 3-letter words and 4 to 5-letter words. In the area of arithmetic, children are working with Seguin Boards I and II and Static bead and card material.\n\nThese materials help them associate quantities with numbers from 11 to 99 and aids to understand the Decimal System. Through hands-on activities with the Seguin Boards and Static material, children are building a concrete understanding of number values and quantities, which reinforces their grasp of numerical concepts and their relationship to written numbers.",
     },
     {
       icon: Star,
       title: "Mont3 Activities",
       content:
-        "Children are presented with long vowel sounds (a-e, o-e, i-e) and phonograms, such as oo and ee which enhance their phonetic skills and understanding of word structures. In Arithmetic, they are working with simple additions and sequential numbers. In Science they are working with Land, air and water concept.",
+        "• Language: Children are exploring vowels, consonants, and phonograms such as 'tion/sion' to strengthen their phonetic skills and understand word structures. They have also been introduced to concepts of singular and plural, identification of articles, along with vocabulary-building activities in Hindi.\n• Arithmetic: They are working with the Subtraction Strip Board to build clarity in subtraction.\n• Science: Children explored the process of germination and photosynthesis with the growing of palak leaves. They are also exploring the cardinal directions: East, West, North, and South.",
     },
   ],
   monthlyThemes: {
-    theme: "Plants",
-    color: "Green",
-    song: "We shall over come",
-    story: "The Enormous Turnip",
+    theme: "Animals",
+    color: "Brown",
+    song: "See you later alligator!",
+    story: "Facts on Tiger",
   },
   upcomingEvents: [
     {
-      date: "Aug 07",
-      event: "Bonalu Celebration (there is no extended session for Mont 3 children)",
+      date: "Oct 02",
+      event: "Holiday on account of Gandhi Jayanthi",
     },
     {
-      date: "Aug 08",
-      event: "Orientation Program for New admission children",
+      date: "Oct 09",
+      event: "Dussehra celebration — Children are expected to come in festive attire and bring 50 grams of flowers to decorate Bathukamma.",
     },
     {
-      date: "Aug 10",
-      event: "Holiday on account of Bonalu procession",
+      date: "Oct 12 – 22",
+      event: "Dussehra holidays (Term I vacation)",
     },
     {
-      date: "Aug 14",
-      event: "Independence Day celebration",
+      date: "Oct 23",
+      event: "School reopens after Term I vacation",
     },
     {
-      date: "Aug 21",
-      event: "Holiday on account of Varalakshmi vratham",
-    },
-    {
-      date: "Aug 26",
-      event: "Holiday on account of Milad unnabi",
-    },
-    {
-      date: "Aug 27",
-      event: "Raksha bandhan celebration",
-    },
-    {
-      date: "Aug 28",
-      event: "Holiday on account of Raksha bandhan",
-    },
-    {
-      date: "Aug 31",
-      event: "Dr. Maria Montessori Birthday celebrations (Show & Tell activity). Parents are requested to send ONLY ONE flower along with their ward. Children wear Green Color. Mont1 children bring any Green color object; Mont2 & Mont3 children bring any natural green color object and speak a few lines about the same.",
+      date: "Oct 30 (Fri)",
+      event: "Show and Tell activity (Animals theme): Mont1 brings any Terrestrial animal, Mont2 brings any Aquatic animal, Mont3 brings any Aerial animal and speaks a few lines.",
     },
   ],
 };

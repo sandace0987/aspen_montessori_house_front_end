@@ -23,7 +23,8 @@ import {
   Lock,
   X,
   TreePine,
-  Star
+  Star,
+  Palette
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
@@ -989,7 +990,7 @@ export default function ParentLogin() {
                     <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">Aspen Montessori House Newsletter</h2>
                     <div className="flex items-center gap-2 mt-2 text-white/80 text-xs">
                       <Calendar size={12} />
-                      <span>August 2026 &middot; Issue 03, Release 10</span>
+                      <span>October 2026 &middot; Issue 05, Release 10</span>
                     </div>
                   </div>
                   <Link
@@ -1011,25 +1012,25 @@ export default function ParentLogin() {
                     {
                       icon: Star,
                       title: "The month that was!!",
-                      preview: "July was a wonderful month of transition and growth at Aspen Montessori House as children settled into their prepared environment.",
+                      preview: "September was a vibrant month at Aspen filled with Janmashtami, Ganapathi celebrations, PTC, and enriching academic explorations.",
                       color: "text-amber-600 bg-amber-500/10",
                     },
                     {
                       icon: Users,
-                      title: "Blue Day Celebration",
-                      preview: "Dressed in blue, children shared their favorite blue objects and created umbrella crafts together.",
+                      title: "Janmashtami & Ganapathi",
+                      preview: "Children celebrated dressed as Radha-Krishna with Matki Phod, crafted Ganeshas, chanted mantras, and danced with joy.",
                       color: "text-violet-600 bg-violet-500/10",
                     },
                     {
-                      icon: BookOpen,
-                      title: "Practical Life & Chapathi Making",
-                      preview: "Practical life activities like chapathi making help children develop independence, concentration, and coordination.",
-                      color: "text-blue-600 bg-blue-500/10",
+                      icon: Palette,
+                      title: "Brown Day & Practical Life Spooning",
+                      preview: "Children spoke with confidence on Brown Day, and mastered focus, balance, and independence through Montessori spooning.",
+                      color: "text-amber-800 bg-amber-700/10",
                     },
                     {
                       icon: TreePine,
-                      title: "Toddler Language & Songs",
-                      preview: "Toddlers are joyfully expanding vocabulary through rhymes, songs, and body parts activities.",
+                      title: "Classroom Academics (Toddlers to Mont 3)",
+                      preview: "Triangles in crafts for Toddlers, sandpaper letters in Mont 1, Seguin Decimal boards in Mont 2, and phonograms & palak germination in Mont 3.",
                       color: "text-emerald-600 bg-emerald-500/10",
                     },
                   ].map((article) => (
@@ -1050,15 +1051,11 @@ export default function ParentLogin() {
                   <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Upcoming Events</p>
                   <div className="space-y-2.5">
                     {[
-                      { date: "Aug 07", event: "Bonalu Celebration (no extended session for Mont 3)" },
-                      { date: "Aug 08", event: "Orientation Program for New admission children" },
-                      { date: "Aug 10", event: "Holiday on account of Bonalu procession" },
-                      { date: "Aug 14", event: "Independence Day celebration" },
-                      { date: "Aug 21", event: "Holiday on account of Varalakshmi vratham" },
-                      { date: "Aug 26", event: "Holiday on account of Milad unnabi" },
-                      { date: "Aug 27", event: "Raksha bandhan celebration" },
-                      { date: "Aug 28", event: "Holiday on account of Raksha bandhan" },
-                      { date: "Aug 31", event: "Dr. Maria Montessori Birthday celebrations (Show & Tell)" },
+                      { date: "Oct 02", event: "Holiday (Gandhi Jayanthi)" },
+                      { date: "Oct 09", event: "Dussehra & Bathukamma Celebration (Festive attire & flowers)" },
+                      { date: "Oct 12–22", event: "Dussehra Holidays (Term I Vacation)" },
+                      { date: "Oct 23", event: "School Reopens after Term I Vacation" },
+                      { date: "Oct 30", event: "Show and Tell Activity (Animals Theme)" },
                     ].map((evt, i) => (
                       <div
                         key={evt.event}

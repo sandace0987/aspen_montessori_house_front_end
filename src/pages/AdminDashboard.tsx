@@ -123,6 +123,7 @@ export default function AdminDashboard() {
   const [accountSearch, setAccountSearch] = useState("");
   const [ruleSearch, setRuleSearch] = useState("");
   const [dueSearch, setDueSearch] = useState("");
+  const [dueStatusFilter, setDueStatusFilter] = useState<"open" | "paid" | "all">("open");
   const { theme, toggleTheme } = useTheme();
 
   // Admin login states
@@ -1639,7 +1640,13 @@ export default function AdminDashboard() {
     { type: "transitions" as TabType, icon: ArrowRightLeft, label: "Class Transitions" },
   ];
 
-  const filteredDues = openDues.filter((due) => {
+  const baseDuesForLedger = dueStatusFilter === "open"
+    ? allDues.filter(d => d.status !== "paid")
+    : dueStatusFilter === "paid"
+    ? allDues.filter(d => d.status === "paid")
+    : allDues;
+
+  const filteredDues = baseDuesForLedger.filter((due) => {
     const student = students.find((s) => s.id === due.student_id);
     const query = dueSearch.toLowerCase().trim();
     if (!query) return true;
@@ -4235,22 +4242,100 @@ export default function AdminDashboard() {
 
                   {/* generated dues list */}
                   <div className="lg:col-span-2 bg-card rounded-2xl p-6 border border-border shadow-sm overflow-x-auto">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                      <h3 className="font-semibold text-foreground flex items-center gap-1.5">
-                        <AlertCircle size={16} className="text-primary" /> Outstanding pending/partial dues ledger
-                      </h3>
-                      <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={13} />
-                        <input
-                          type="text"
-                          placeholder="Search dues ledger..."
-                          value={dueSearch}
-                          onChange={(e) => {
-                            setDueSearch(e.target.value);
-                            setDuesPage(1); // Reset page on search
-                          }}
-                          className="pl-8 pr-3 py-1.5 rounded-xl bg-muted border-0 text-xs focus:ring-2 focus:ring-ring outline-none w-48 transition-all"
-                        />
+                    <div className="space-y-3.5 mb-5">
+                      {/* Top Header: Title and Count */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-border/40 pb-3">
+                        <h3 className="font-semibold text-foreground flex items-center gap-1.5 text-sm md:text-base">
+                          <AlertCircle size={16} className="text-primary shrink-0" />
+                          <span>
+                            {dueStatusFilter === "open"
+                              ? "Outstanding Pending / Partial Dues Ledger"
+                              : dueStatusFilter === "paid"
+                              ? "Settled & Paid Dues Ledger"
+                              : "All Generated Fee Installments Ledger"}
+                          </span>
+                        </h3>
+                        <p className="text-[11px] text-muted-foreground">
+                          Showing <strong className="text-foreground">{filteredDues.length}</strong> installment{filteredDues.length !== 1 ? "s" : ""}
+                          {dueSearch ? ` matching "${dueSearch}"` : ""}
+                        </p>
+                      </div>
+
+                      {/* Controls Toolbar: Filter Pills on Left, Search on Right */}
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        {/* Status Toggle Pills */}
+                        <div className="inline-flex items-center p-1 bg-muted/80 rounded-xl text-xs font-semibold self-start sm:self-auto">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDueStatusFilter("open");
+                              setDuesPage(1);
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
+                              dueStatusFilter === "open"
+                                ? "bg-card text-foreground shadow-sm font-bold"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            Outstanding ({allDues.filter(d => d.status !== "paid").length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDueStatusFilter("paid");
+                              setDuesPage(1);
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
+                              dueStatusFilter === "paid"
+                                ? "bg-card text-foreground shadow-sm font-bold"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            Paid ({allDues.filter(d => d.status === "paid").length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDueStatusFilter("all");
+                              setDuesPage(1);
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
+                              dueStatusFilter === "all"
+                                ? "bg-card text-foreground shadow-sm font-bold"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            All ({allDues.length})
+                          </button>
+                        </div>
+
+                        {/* Search Input */}
+                        <div className="relative w-full sm:w-60 md:w-64">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={13} />
+                          <input
+                            type="text"
+                            placeholder="Search by student, ID, or title..."
+                            value={dueSearch}
+                            onChange={(e) => {
+                              setDueSearch(e.target.value);
+                              setDuesPage(1); // Reset page on search
+                            }}
+                            className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-muted border-0 text-xs focus:ring-2 focus:ring-ring outline-none transition-all placeholder:text-muted-foreground/70"
+                          />
+                          {dueSearch && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDueSearch("");
+                                setDuesPage(1);
+                              }}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs p-0.5 rounded-full font-bold"
+                              title="Clear search"
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                     <table className="w-full text-xs md:text-sm">
@@ -4267,7 +4352,7 @@ export default function AdminDashboard() {
                       <tbody>
                         {(() => {
                           const studentGroups = (() => {
-                            const groups: { studentId: number; studentName: string; admissionNumber: string; dues: typeof openDues }[] = [];
+                            const groups: { studentId: number; studentName: string; admissionNumber: string; dues: typeof allDues }[] = [];
                             filteredDues.forEach((due) => {
                               const student = students.find((s) => s.id === due.student_id);
                               const studentId = due.student_id;
@@ -4292,7 +4377,7 @@ export default function AdminDashboard() {
                             return (
                               <tr>
                                 <td colSpan={6} className="py-8 text-center text-muted-foreground text-xs">
-                                  No outstanding dues match your search.
+                                  No {dueStatusFilter === "open" ? "outstanding" : dueStatusFilter === "paid" ? "paid" : ""} dues match your search.
                                 </td>
                               </tr>
                             );
@@ -4333,7 +4418,7 @@ export default function AdminDashboard() {
                                         ) : null;
                                       })()}
                                       <span className="text-[9px] lowercase font-normal text-muted-foreground ml-auto bg-muted px-2 py-0.5 rounded-full">
-                                        {group.dues.length} open due{group.dues.length > 1 ? "s" : ""}
+                                        {group.dues.length} {dueStatusFilter === "open" ? "open" : dueStatusFilter === "paid" ? "paid" : "total"} due{group.dues.length > 1 ? "s" : ""}
                                       </span>
                                     </div>
                                   </td>
@@ -4368,7 +4453,15 @@ export default function AdminDashboard() {
                                     <td className="py-3 text-muted-foreground">₹{parseFloat(due.paid_amount).toLocaleString()}</td>
                                     <td className="py-3 font-bold text-primary">₹{parseFloat(due.balance).toLocaleString()}</td>
                                     <td className="py-3 text-right pr-3">
-                                      <span className="inline-flex px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-full bg-amber-500/10 text-amber-700">
+                                      <span className={`inline-flex px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-full ${
+                                        due.status === "paid"
+                                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                          : due.status === "partial"
+                                          ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                                          : due.status === "overdue"
+                                          ? "bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                                          : "bg-blue-500/10 text-blue-700 dark:text-blue-400"
+                                      }`}>
                                         {due.status}
                                       </span>
                                     </td>
@@ -4381,6 +4474,10 @@ export default function AdminDashboard() {
                                         >
                                           <Trash2 size={13} />
                                         </button>
+                                      ) : due.status === "paid" ? (
+                                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-semibold">
+                                          <CheckCircle size={12} /> Settled
+                                        </span>
                                       ) : (
                                         <span className="text-[10px] text-muted-foreground italic">No actions</span>
                                       )}

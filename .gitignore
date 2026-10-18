@@ -37,3 +37,12 @@ API_DOCUMENTATION.md
 workbench/
 
 .vercel
+
+# Brochure generation & offline assets
+brochure.*
+editable_assets/
+generate_brochure.py
+generate_files.py
+generate_html.py
+make_full_brochure.py
+*.pdf
