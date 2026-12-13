@@ -38,7 +38,9 @@ export default function LocalLandingPage() {
           <h1 className="text-3xl md:text-5xl font-bold mb-5 leading-tight">{page.h1}</h1>
           <p className="text-muted-foreground text-lg leading-relaxed">{page.intro}</p>
 
-          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+          {/* Buttons size to their text and sit left on phones, so the
+              floating chat button (bottom-right) never covers them */}
+          <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3 mt-8">
             <a
               href={`https://wa.me/${SCHOOL_FACTS.whatsapp}?text=${whatsappText}`}
               target="_blank"
@@ -57,7 +59,7 @@ export default function LocalLandingPage() {
             </a>
             <a
               href={`tel:${SCHOOL_FACTS.phoneTel}`}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-foreground/80 font-medium hover:text-primary transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-2 sm:px-7 py-3 rounded-full text-foreground/80 font-medium hover:text-primary transition-colors"
             >
               <Phone size={18} /> {SCHOOL_FACTS.phoneDisplay}
             </a>
