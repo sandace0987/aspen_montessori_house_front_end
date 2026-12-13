@@ -8,6 +8,9 @@ interface SeoRoute {
   description: string;
   /** Raw HTML injected inside #root for crawler visibility */
   criticalHtml?: string;
+  /** Extra JSON-LD blocks (already serialised) added to <head> */
+  jsonLd?: string[];
+  noindex?: boolean;
 }
 
 /**
@@ -71,12 +74,32 @@ export function seoPages(routes: SeoRoute[]): Plugin {
             `<link rel="canonical" href="https://aspenmontessori.in${route.path}"`
           );
 
-        // Inject critical HTML inside #root for crawler visibility
+        // Inject critical HTML at the start of #root for crawler visibility.
+        // index.html's #root holds an inline script that empties #root as soon
+        // as the browser parses it, so visitors never see this copy flash;
+        // crawlers that don't run JavaScript read it. (The old code looked for
+        // an empty '<div id="root"></div>', which never matched, so no page
+        // shipped any text.)
         if (route.criticalHtml) {
+          const before = html;
           html = html.replace(
-            '<div id="root"></div>',
-            `<div id="root">${route.criticalHtml}</div>`
+            /<div id="root">/,
+            `<div id="root"><div data-prerender>${route.criticalHtml}</div>`
           );
+          if (html === before) {
+            throw new Error(`[seo-pages] #root not found while writing ${route.path}`);
+          }
+        }
+
+        // Page-specific structured data (FAQ, breadcrumbs)
+        if (route.noindex) {
+          html = html.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n  </head>`);
+        }
+        if (route.jsonLd?.length) {
+          const blocks = route.jsonLd
+            .map((j) => `<script type="application/ld+json">${j}</script>`)
+            .join("\n    ");
+          html = html.replace("</head>", `    ${blocks}\n  </head>`);
         }
 
         // Write the file

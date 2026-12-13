@@ -75,8 +75,8 @@ export default function Navbar() {
     setOpen(false);
 
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(doScroll, 400);
+      // ScrollToTop (App.tsx) waits for the lazy-loaded section, then scrolls to it
+      navigate(`/${hash}`);
     } else {
       // Delay to let mobile menu close animation finish
       setTimeout(doScroll, 100);

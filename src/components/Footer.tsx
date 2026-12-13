@@ -49,6 +49,18 @@ export default function Footer() {
               <Link to="/contact" className="block text-muted-foreground text-sm hover:text-primary transition-colors">
                 Contact Us
               </Link>
+              <Link to="/admissions" className="block text-muted-foreground text-sm hover:text-primary transition-colors">
+                Admissions
+              </Link>
+              <Link to="/preschool-in-manikonda" className="block text-muted-foreground text-sm hover:text-primary transition-colors">
+                Preschool in Manikonda
+              </Link>
+              <Link to="/daycare-in-manikonda" className="block text-muted-foreground text-sm hover:text-primary transition-colors">
+                Daycare in Manikonda
+              </Link>
+              <Link to="/montessori-school-in-manikonda" className="block text-muted-foreground text-sm hover:text-primary transition-colors">
+                Montessori School in Manikonda
+              </Link>
             </nav>
           </div>
 

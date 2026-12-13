@@ -57,7 +57,7 @@ const enrichments = [
 ];
 
 export default function Programs() {
-  usePageMeta("Programs – Aspen Montessori Hyderabad", "Explore Toddlers, Pre-Primary & Daycare programs at Aspen Montessori for children aged 1.5 to 6 years.");
+  usePageMeta("Programs – Aspen Montessori House, Manikonda", "Toddlers, Pre-Primary (Montessori 1–3) and Daycare programs for children aged 1.5 to 6 at Aspen Montessori House, Manikonda, Hyderabad.");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
