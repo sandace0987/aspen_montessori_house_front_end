@@ -3,37 +3,87 @@
  * Used by the Vite build plugin to generate per-route HTML files
  * with unique meta tags.
  */
+import { localPages, type LocalPage } from "./local-pages";
+
 export interface SeoRoute {
   path: string;
   title: string;
   description: string;
   /** Raw HTML injected into #root so crawlers see real content before JS loads */
   criticalHtml?: string;
+  /** Extra JSON-LD blocks for this page's <head> */
+  jsonLd?: string[];
 }
+
+const SITE = "https://aspenmontessori.in";
+
+const esc = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+type Faq = { q: string; a: string };
+
+function faqJsonLd(faqs: Faq[]): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  });
+}
+
+/** Same text the React page shows (LocalLandingPage.tsx), as static HTML. */
+function localPageHtml(p: LocalPage): string {
+  const sections = p.sections
+    .map((s) => {
+      const paras = (s.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join("");
+      const list = s.bullets ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+      return `<h2>${esc(s.heading)}</h2>${paras}${list}`;
+    })
+    .join("\n      ");
+  const faqs = p.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("");
+  const related = p.related.map((r) => `<a href="${r.path}">${esc(r.label)}</a>`).join(" · ");
+  return `<p>${esc(p.eyebrow)}</p>
+      <h1>${esc(p.h1)}</h1>
+      <p>${esc(p.intro)}</p>
+      <p><a href="https://wa.me/917032000862">WhatsApp +91 70320 00862</a> · <a href="tel:+917032000862">Call +91 70320 00862</a></p>
+      ${sections}
+      <h2>Questions parents ask</h2><dl>${faqs}</dl>
+      <h2>Visit Aspen Montessori House</h2>
+      <p>Lanco Hills Private Rd, Sai Vaibhav Layout, Chitrapuri Colony, Manikonda, Hyderabad, Telangana 500089. <a href="https://maps.app.goo.gl/AgRLa3BbKTZxHKe58">Get directions</a></p>
+      <nav><a href="/">Home</a> · ${related} · <a href="/programs">All programmes</a></nav>`;
+}
+
 
 export const seoRoutes: SeoRoute[] = [
   {
     path: "/",
-    title: "Aspen Montessori Hyderabad – Preschool & Daycare",
+    title: "Aspen Montessori House – Montessori Preschool &amp; Daycare in Manikonda, Hyderabad",
     description:
-      "Aspen Montessori House is a leading Montessori preschool and daycare in Hyderabad offering Toddlers, Pre-Primary & Daycare for children aged 1.5–6 years.",
-    criticalHtml: `<h1>Aspen Montessori House – Preschool &amp; Daycare in Hyderabad</h1>
-      <p>Where Learning Begins With Joy — a nurturing Montessori environment where children aged 1.5–6 years discover, explore, and grow at their own pace.</p>
+      "Aspen Montessori House is a Montessori preschool and daycare in Manikonda, Hyderabad, since 2016. Toddlers, Pre-Primary &amp; Daycare for ages 1.5–6. Admissions open.",
+    // Only text the rendered homepage shows (Google treats bot-only text as cloaking).
+    criticalHtml: `<h1>Where Learning Begins With Joy</h1>
+      <p>Aspen Montessori House: a nurturing Montessori environment where children discover, explore, and grow at their own pace.</p>
       <p>"Free the child's potential, and you will transform him into the world." — Dr. Maria Montessori</p>
-      <h2>Our Programs</h2>
+      <h2>Learning Through Discovery Every Day</h2>
+      <p>At Aspen Montessori, we combine nurturing care and education to help children learn naturally and confidently. Our teachers cultivate curiosity, kindness, and creativity in every student.</p>
+      <ul><li>Safe nurturing environment</li><li>Certified Montessori teachers</li><li>Small group learning</li><li>1:7 adult-to-children ratio</li></ul>
+      <h2>Explore Our Programs</h2>
       <ul>
-        <li><strong>Toddlers</strong> – Ages 1.5–2.5 years (9:00 AM – 12:30 PM)</li>
-        <li><strong>Pre-Primary</strong> – Ages 3–5+ years (M1 &amp; M2 Shift 1: 9:00 AM – 12:30 PM, Shift 2: 11:30 AM – 3:00 PM | M3: 9:00 AM – 3:00 PM)</li>
-        <li><strong>Daycare</strong> – Ages 1.5–6 years (9:00 AM – 5:30 PM)</li>
+        <li><strong>Toddlers</strong> – 1.5 – 2.5 years. Sensory exploration and early independence in a safe, nurturing environment.</li>
+        <li><strong>Pre-Primary</strong> – 3 – 5+ years. Building foundations through hands-on Montessori materials — from early exploration to school readiness.</li>
+        <li><strong>Daycare</strong> – 1.5 – 6 years. Extended care with learning activities in a safe, joyful space.</li>
       </ul>
+      <h2>Admissions: Begin Your Child's Journey Today</h2>
+      <ol><li>Schedule a Visit</li><li>Submit Application</li><li>Meet &amp; Interact</li><li>Welcome to Aspen</li></ol>
+      <h2>Get In Touch</h2>
+      <p>Lanco Hills Private Rd, Sai Vaibhav Layout, Sai Aishwarya Layout, Chitrapuri Colony, Manikonda, Hyderabad, Telangana 500089. <a href="tel:+917032000862">+91-7032000862</a> · aspenmontessorihouse@gmail.com</p>
       <nav>
-        <a href="/about">About Us</a>
-        <a href="/programs">Programs</a>
-        <a href="/gallery">Gallery</a>
-        <a href="/newsletter">Newsletter</a>
-        <a href="/summer-camp">Summer Camp 2026</a>
-      </nav>
-      <p>Located in Hyderabad, Telangana. <a href="tel:+917032000862">Call +91 7032000862</a></p>`,
+        <a href="/about">About Us</a> <a href="/programs">Programs</a> <a href="/gallery">Gallery</a> <a href="/newsletter">Newsletter</a> <a href="/contact">Contact Us</a>
+        <a href="/admissions">Admissions</a> <a href="/preschool-in-manikonda">Preschool in Manikonda</a> <a href="/daycare-in-manikonda">Daycare in Manikonda</a> <a href="/montessori-school-in-manikonda">Montessori School in Manikonda</a>
+      </nav>`,
   },
   {
     path: "/about",
@@ -94,7 +144,7 @@ export const seoRoutes: SeoRoute[] = [
       "Aspen Montessori Summer Camp from April 13 to May 8, 2026. Arts, science, music, dance and more fun activities for children in Hyderabad.",
     criticalHtml: `<h1>Summer Camp 2026</h1>
       <p>Aspen Montessori Summer Camp runs from April 13 to May 8, 2026. Activities include arts &amp; crafts, science experiments, music, dance, and outdoor adventures for children in Hyderabad.</p>
-      <p>Open to children aged 2–8 years. <a href="tel:+917032000862">Call +91 7032000862</a> to register.</p>
+      <p>Summer Camp 2026 has ended. Follow <a href="https://www.instagram.com/aspen_montessori_house/">@aspen_montessori_house</a> for the 2027 dates.</p>
       <nav><a href="/">Home</a> · <a href="/about">About Us</a> · <a href="/programs">Programs</a></nav>`,
   },
   {
@@ -142,4 +192,14 @@ export const seoRoutes: SeoRoute[] = [
       <p>Get in touch with Aspen Montessori House for admissions and general enquiries in Manikonda, Hyderabad.</p>
       <nav><a href="/">Home</a> · <a href="/about">About Us</a> · <a href="/programs">Our Programs</a></nav>`,
   },
+  ...localPages.map(
+    (p): SeoRoute => ({
+      path: p.path,
+      title: esc(p.title),
+      description: esc(p.description),
+      criticalHtml: localPageHtml(p),
+      // Breadcrumbs are added in the browser by usePageMeta
+      jsonLd: [faqJsonLd(p.faqs)],
+    }),
+  ),
 ];

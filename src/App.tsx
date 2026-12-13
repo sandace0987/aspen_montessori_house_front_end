@@ -27,6 +27,7 @@ const RefundPolicy = lazy(() => import("./pages/RefundPolicy.tsx"));
 const ShippingPolicy = lazy(() => import("./pages/ShippingPolicy.tsx"));
 const ContactUs = lazy(() => import("./pages/ContactUs.tsx"));
 const Corporate = lazy(() => import("./pages/Corporate.tsx"));
+const LocalLandingPage = lazy(() => import("./pages/LocalLandingPage.tsx"));
 
 
 // Defer chatbot & scroll-to-top
@@ -37,11 +38,60 @@ import { AuthProvider, useAuth } from "./context/AuthContext.tsx";
 
 const queryClient = new QueryClient();
 
+/**
+ * On a new page: scroll to the top, or, when the link has a section hash
+ * (e.g. /#admissions), scroll to that section once it exists. Homepage
+ * sections are lazy-loaded, so the browser's own jump often fires before the
+ * section is there; we wait for it, then re-align a few times while images
+ * above it finish loading. Stops as soon as the visitor scrolls themselves.
+ */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const id = decodeURIComponent(hash.replace(/^#/, ""));
+    // Plain section ids only; auth redirects put tokens in the hash.
+    if (!id || !/^[A-Za-z][\w-]*$/.test(id)) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let cancelled = false;
+    const timers: number[] = [];
+    const stop = () => { cancelled = true; };
+    window.addEventListener("wheel", stop, { passive: true, once: true });
+    window.addEventListener("touchstart", stop, { passive: true, once: true });
+    window.addEventListener("keydown", stop, { once: true });
+
+    const align = () => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const navHeight = document.querySelector("nav")?.getBoundingClientRect().height ?? 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      return true;
+    };
+
+    let tries = 0;
+    const waitForSection = () => {
+      if (cancelled) return;
+      if (align()) {
+        for (const ms of [300, 800, 1600, 3000]) {
+          timers.push(window.setTimeout(() => { if (!cancelled) align(); }, ms));
+        }
+        return;
+      }
+      if (++tries < 80) timers.push(window.setTimeout(waitForSection, 100));
+    };
+    waitForSection();
+
+    return () => {
+      cancelled = true;
+      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, [pathname, hash]);
   return null;
 }
 
@@ -170,6 +220,10 @@ const App = () => {
                   <Route path="/shipping" element={<ShippingPolicy />} />
                   <Route path="/contact" element={<ContactUs />} />
                   <Route path="/corporate" element={<Corporate />} />
+                  <Route path="/admissions" element={<LocalLandingPage />} />
+                  <Route path="/preschool-in-manikonda" element={<LocalLandingPage />} />
+                  <Route path="/daycare-in-manikonda" element={<LocalLandingPage />} />
+                  <Route path="/montessori-school-in-manikonda" element={<LocalLandingPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

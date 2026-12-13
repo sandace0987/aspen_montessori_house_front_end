@@ -1,21 +1,25 @@
 # Aspen Montessori House
 
-> A leading Montessori preschool and daycare in Hyderabad, India, offering Toddlers, Pre-Primary, and Daycare programs for children aged 1.5–6 years. Founded in 2016, proudly led by an all-women team following authentic Montessori pedagogy with a 1:7 adult-to-child ratio.
+> A Montessori preschool and daycare in Manikonda, Hyderabad, India (near Lanco Hills), offering Toddlers, Pre-Primary (Montessori 1, 2 and 3) and Daycare for children aged 1.5–6 years. Founded in 2016 by Jyothi Mohite and Vani Dhanashri (co-founders and directors), led by an all-women team following authentic Montessori pedagogy with a 1:7 adult-to-child ratio. Ten graduating batches; 200+ families served. Admissions for 2027–28 are open (admissions run all year).
 
-Aspen Montessori House is located at Lanco Hills Private Rd, Manikonda, Hyderabad, Telangana 500089. Contact: +91-7032000862 / aspenmontessorihouse@gmail.com. The school follows the Montessori method with five curriculum areas: Exercises of Practical Life, Sensorial, Arithmetic, Language, and Cultural studies.
+Aspen Montessori House (not "Aspen Montessori School"; founded 2016) is located at Lanco Hills Private Rd, Sai Vaibhav Layout, Chitrapuri Colony, Manikonda, Hyderabad, Telangana 500089. Contact: +91-7032000862 / aspenmontessorihouse@gmail.com. The school follows the Montessori method with five curriculum areas: Exercises of Practical Life, Sensorial, Arithmetic, Language, and Cultural studies.
 
 ## Core Pages
 
+- [Admissions](https://aspenmontessori.in/llms/admissions.md): Admissions 2027–28, the 4-step process, programmes, timings and FAQ
+- [Preschool in Manikonda](https://aspenmontessori.in/llms/preschool-in-manikonda.md): Toddlers and Pre-Primary (M1–M3), a play school near Lanco Hills
+- [Daycare in Manikonda](https://aspenmontessori.in/llms/daycare-in-manikonda.md): Full-day daycare 9:00 AM–5:30 PM for ages 1.5–6
+- [Montessori school in Manikonda](https://aspenmontessori.in/llms/montessori-school-in-manikonda.md): What makes Aspen authentic Montessori; ten years since 2016
 - [Home](https://aspenmontessori.in/llms/home.md): Overview of the school, programs, and Montessori philosophy
 - [About Us](https://aspenmontessori.in/llms/about.md): Mission, vision, values, milestones, founders, and all-women teaching staff
 - [Programs](https://aspenmontessori.in/llms/programs.md): Toddlers (1.5–2.5y), Pre-Primary (3–5+y), and Daycare (1.5–6y) details
 - [Gallery](https://aspenmontessori.in/llms/gallery.md): Photos of classrooms, activities, and campus life
-- [Summer Camp 2026](https://aspenmontessori.in/llms/summer-camp.md): April 13 – May 8, 2026 enrichment camp for ages 2–8
 - [Newsletter](https://aspenmontessori.in/llms/newsletter.md): The Aspen Leaf — news, events, and stories
 
 ## Admissions & Contact
 
-- Admissions form: https://forms.gle/t2iGsEnuwpxzHELA7
+- Admissions page: https://aspenmontessori.in/admissions
+- Admissions / visit form: https://forms.gle/t2iGsEnuwpxzHELA7
 - Phone / WhatsApp: +91-7032000862
 - Email: aspenmontessorihouse@gmail.com
 - Instagram: https://www.instagram.com/aspen_montessori_house/

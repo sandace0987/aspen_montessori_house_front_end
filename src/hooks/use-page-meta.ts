@@ -66,7 +66,7 @@ export function usePageMeta(title: string, description?: string, options?: { noi
     }
 
     return () => {
-      document.title = "Aspen Montessori Hyderabad – Preschool & Daycare";
+      document.title = "Aspen Montessori House – Montessori Preschool & Daycare in Manikonda, Hyderabad";
       const el = document.getElementById(breadcrumbId);
       if (el) el.remove();
       const rm = document.getElementById(robotsId);
