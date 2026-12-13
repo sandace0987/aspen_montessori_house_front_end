@@ -200,3 +200,22 @@
 .animate-hero-badge {
   animation: hero-badge 1.2s ease-out both;
 }
+
+/* Admissions photo strip: continuous right-to-left loop (see PhotoStrip.tsx) */
+@keyframes photo-strip-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.photo-strip-track {
+  animation: photo-strip-scroll 60s linear infinite;
+  will-change: transform;
+}
+.photo-strip:hover .photo-strip-track,
+.photo-strip:active .photo-strip-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip { overflow-x: auto; }
+  .photo-strip-track { animation: none; }
+  .photo-strip-track > ul[aria-hidden] { display: none; }
+}

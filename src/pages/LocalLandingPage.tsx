@@ -7,6 +7,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { fadeUp } from "@/lib/animations";
 import { getLocalPage, SCHOOL_FACTS } from "@/lib/local-pages";
 import NotFound from "./NotFound";
+import PhotoStrip from "@/components/PhotoStrip";
 
 /**
  * Admissions page and local landing pages (preschool / daycare / Montessori
@@ -26,7 +27,7 @@ export default function LocalLandingPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-clip">
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8">
@@ -65,6 +66,12 @@ export default function LocalLandingPage() {
             </a>
           </div>
         </motion.header>
+
+        {page.path === "/admissions" && (
+          <div className="-mt-2 mb-14">
+            <PhotoStrip label="Life at Aspen Montessori House" />
+          </div>
+        )}
 
         <div className="space-y-10 mb-14">
           {page.sections.map((s) => (
