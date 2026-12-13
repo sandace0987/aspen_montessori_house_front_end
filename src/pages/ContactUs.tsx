@@ -15,8 +15,8 @@ const fadeUp = {
 
 export default function ContactUs() {
   usePageMeta(
-    `Contact Us – ${SCHOOL_NAME}`,
-    `Get in touch with ${SCHOOL_NAME} Manikonda, Hyderabad. School phone number, email address, campus location, and working hours.`
+    `Contact Us – ${SCHOOL_NAME}, Manikonda`,
+    `Contact ${SCHOOL_NAME}, Manikonda, Hyderabad: phone +91 70320 00862, email, campus address, directions and working hours.`
   );
 
   return (

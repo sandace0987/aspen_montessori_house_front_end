@@ -2,8 +2,11 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, TreePine } from "lucide-react";
 import aspenLogo from "@/assets/aspen-logo.webp";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const NotFound = () => {
+  // Unknown URLs return 200 from the host, so tell search engines not to index them
+  usePageMeta("Page not found – Aspen Montessori House", undefined, { noindex: true });
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
       <motion.div

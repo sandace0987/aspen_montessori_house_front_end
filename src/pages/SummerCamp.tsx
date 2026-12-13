@@ -108,8 +108,9 @@ const additionalActivities = [
 
 export default function SummerCamp() {
   usePageMeta(
-    "Summer Camp 2026 – Aspen Montessori Hyderabad",
-    "Aspen Montessori Summer Camp from April 13 to May 8, 2026. Arts, science, music, dance and more for children in Hyderabad."
+    "Summer Camp 2026 – Aspen Montessori House",
+    "Aspen Montessori Summer Camp from April 13 to May 8, 2026. Arts, science, music, dance and more for children in Hyderabad.",
+    { noindex: true }
   );
 
   if (!FEATURE_FLAGS.summerCampEnabled) {

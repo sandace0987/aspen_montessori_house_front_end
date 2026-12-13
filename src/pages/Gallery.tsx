@@ -7,7 +7,7 @@ import { getGalleryImages } from "@/lib/gallery-utils";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 export default function Gallery() {
-  usePageMeta("Gallery – Aspen Montessori Hyderabad", "See photos of life at Aspen Montessori — classrooms, outdoor play, art activities, and happy children learning through Montessori methods.");
+  usePageMeta("Gallery – Aspen Montessori House, Manikonda", "See photos of life at Aspen Montessori — classrooms, outdoor play, art activities, and happy children learning through Montessori methods.");
   const allImages = getGalleryImages();
 
   return (

@@ -45,7 +45,7 @@ const currentNewsletter = {
 
 export default function Newsletter() {
   const { isAuthenticated, isLoading, roles } = useAuth();
-  usePageMeta("Newsletter – Aspen Montessori Hyderabad", "Stay updated with the latest news, events, and stories from Aspen Montessori Hyderabad.");
+  usePageMeta("Newsletter – Aspen Montessori House, Manikonda", "News, events and classroom stories from Aspen Montessori House, a Montessori preschool and daycare in Manikonda, Hyderabad.");
 
   if (!isLoading && isAuthenticated && (roles.includes("parent") || roles.includes("admin"))) {
     return <Navigate to="/parent/newsletter" replace />;

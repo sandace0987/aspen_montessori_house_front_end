@@ -10,6 +10,7 @@ interface SeoRoute {
   criticalHtml?: string;
   /** Extra JSON-LD blocks (already serialised) added to <head> */
   jsonLd?: string[];
+  noindex?: boolean;
 }
 
 /**
@@ -91,6 +92,9 @@ export function seoPages(routes: SeoRoute[]): Plugin {
         }
 
         // Page-specific structured data (FAQ, breadcrumbs)
+        if (route.noindex) {
+          html = html.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n  </head>`);
+        }
         if (route.jsonLd?.length) {
           const blocks = route.jsonLd
             .map((j) => `<script type="application/ld+json">${j}</script>`)

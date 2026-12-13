@@ -82,7 +82,7 @@ const FAQ_FEES: LocalFaq = {
 export const localPages: LocalPage[] = [
   {
     path: "/admissions",
-    title: "Admissions 2027–28 – Aspen Montessori House, Manikonda, Hyderabad",
+    title: "Admissions 2027–28 – Aspen Montessori House, Manikonda",
     description:
       "Admissions are open for Toddlers, Pre-Primary and Daycare at Aspen Montessori House, Manikonda. Book a school visit or WhatsApp +91 70320 00862.",
     eyebrow: "Admissions open",
@@ -183,7 +183,7 @@ export const localPages: LocalPage[] = [
   },
   {
     path: "/daycare-in-manikonda",
-    title: "Daycare in Manikonda, Hyderabad (9 AM–5:30 PM) – Aspen Montessori House",
+    title: "Daycare in Manikonda, Hyderabad – Aspen Montessori House",
     description:
       "Full-day daycare in Manikonda for children aged 1.5 to 6, 9:00 AM to 5:30 PM, with Montessori activities, meals and rest time. Near Lanco Hills.",
     eyebrow: "Daycare in Manikonda",
@@ -232,7 +232,7 @@ export const localPages: LocalPage[] = [
   },
   {
     path: "/montessori-school-in-manikonda",
-    title: "Montessori School in Manikonda, Hyderabad – Aspen Montessori House",
+    title: "Montessori School in Manikonda – Aspen Montessori House",
     description:
       "Aspen Montessori House: an authentic Montessori school in Manikonda since 2016. Mixed-age classrooms, five Montessori areas, 1:7 ratio, all-women team.",
     eyebrow: "Montessori school in Manikonda",

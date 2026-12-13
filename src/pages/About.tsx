@@ -173,7 +173,7 @@ export default function About() {
   }, []);
 
   usePageMeta(
-    "About Us – Aspen Montessori Hyderabad",
+    "About Us – Aspen Montessori House, Manikonda",
     "Learn about Aspen Montessori's mission, values, and journey as a leading Montessori preschool in Hyderabad.",
   );
   return (
